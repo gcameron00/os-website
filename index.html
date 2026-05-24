@@ -1,17 +1,573 @@
 <!doctype html>
-<html>
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Home</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <title>Operating Systems — A Short Lecture</title>
+    <meta name="description" content="A short, illustrated lecture on what an operating system is and where it fits in a computer." />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
     <script defer src="/assets/js/main.js"></script>
   </head>
-  <body>
-    <h1>It works 🎉</h1>
-    <p>This site is deployed using Cloudflare Pages.</p>
-    <p><a href="/about/">About</a></p>
+  <body class="lecture">
+    <a class="skip-link" href="#deck">Skip to lecture</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar__title">
+        <span class="topbar__course">CS&nbsp;101</span>
+        <span class="topbar__sep">·</span>
+        <span class="topbar__lecture">Operating Systems</span>
+      </div>
+      <nav class="topbar__nav" aria-label="Site">
+        <a href="/about/">About</a>
+        <button class="iconbtn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme (T)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="deck" class="deck" tabindex="-1" aria-roledescription="slideshow">
+
+      <!-- 1. Title -->
+      <section class="slide slide--title" aria-label="Title slide">
+        <div class="slide__inner">
+          <p class="eyebrow">A short lecture</p>
+          <h1 class="title">Operating Systems</h1>
+          <p class="subtitle">The quiet program that runs everything else.</p>
+          <p class="byline">Take a seat. Use <kbd>&rarr;</kbd> to begin.</p>
+        </div>
+      </section>
+
+      <!-- 2. What we'll cover -->
+      <section class="slide" aria-label="What we'll cover">
+        <div class="slide__inner">
+          <p class="eyebrow">Today</p>
+          <h2>What we'll cover</h2>
+          <ol class="agenda">
+            <li>What an operating system actually is</li>
+            <li>Where it sits inside the machine</li>
+            <li>How it juggles work &mdash; processes, windows, memory</li>
+            <li>A brief history</li>
+            <li>The operating systems people use today</li>
+            <li>And the ones hiding in the rest of your house</li>
+          </ol>
+          <p class="aside">No homework. No citations. Lean back.</p>
+        </div>
+      </section>
+
+      <!-- 3. What is an OS? -->
+      <section class="slide" aria-label="What is an operating system?">
+        <div class="slide__inner">
+          <p class="eyebrow">Definition</p>
+          <h2>What <em>is</em> an operating system?</h2>
+          <p class="lead">
+            A computer is a pile of hardware: a processor, some memory,
+            some storage, a screen, a keyboard, a network card, maybe a
+            camera. None of it knows what to do.
+          </p>
+          <p class="lead">
+            The <strong>operating system</strong> is the program that
+            wakes up first, takes charge of all that hardware, and offers
+            it to your applications in a tidy, shared, reasonably safe
+            form.
+          </p>
+          <p class="pull">
+            If your applications are the actors, the operating system is
+            the stage, the lighting, the curtain, and the union rep.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Layered view -->
+      <section class="slide slide--diagram" aria-label="The layered view">
+        <div class="slide__inner">
+          <p class="eyebrow">The layered view</p>
+          <h2>Hardware below, you on top</h2>
+          <p class="lead">
+            Picture the computer as a sandwich. The hardware is the
+            bottom slice. You and your apps are the top. In between
+            &mdash; holding it all together &mdash; is the operating
+            system.
+          </p>
+
+          <figure class="figure">
+            <svg class="illus illus--layers" viewBox="0 0 720 320" role="img" aria-labelledby="layers-title layers-desc">
+              <title id="layers-title">Layered model of a computer</title>
+              <desc id="layers-desc">Three stacked layers: hardware at the bottom, operating system in the middle, applications on top, with the user above.</desc>
+
+              <g class="layer layer--user">
+                <circle cx="360" cy="38" r="18" />
+                <path d="M340 76 q20 -10 40 0" fill="none" stroke-width="3" />
+                <text x="400" y="44">You</text>
+              </g>
+
+              <g class="layer layer--apps">
+                <rect x="80"  y="92"  width="560" height="56" rx="10" />
+                <text x="360" y="126" text-anchor="middle">Applications &mdash; browser, editor, game, mail</text>
+              </g>
+
+              <g class="layer layer--os">
+                <rect x="80"  y="160" width="560" height="56" rx="10" />
+                <text x="360" y="194" text-anchor="middle">Operating system &mdash; kernel, drivers, services</text>
+              </g>
+
+              <g class="layer layer--hw">
+                <rect x="80"  y="228" width="560" height="56" rx="10" />
+                <text x="360" y="262" text-anchor="middle">Hardware &mdash; CPU, memory, storage, screen, network</text>
+              </g>
+
+              <g class="arrows">
+                <path d="M360 60 V 92"  marker-end="url(#tri)" />
+                <path d="M360 148 V 160" marker-end="url(#tri)" />
+                <path d="M360 216 V 228" marker-end="url(#tri)" />
+              </g>
+              <defs>
+                <marker id="tri" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+                </marker>
+              </defs>
+            </svg>
+            <figcaption>The applications never talk to the hardware directly. They go through the OS.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Where the OS sits -->
+      <section class="slide slide--diagram" aria-label="Where the OS sits">
+        <div class="slide__inner">
+          <p class="eyebrow">The big picture</p>
+          <h2>Where the OS sits</h2>
+          <p class="lead">
+            Zoom in a little. The OS is in the middle of the machine
+            &mdash; a switchboard between the things that <em>do</em>
+            the work and the things that <em>store, show, and feed</em>
+            the work.
+          </p>
+
+          <figure class="figure figure--wide">
+            <svg class="illus illus--switchboard" viewBox="0 0 780 380" role="img" aria-labelledby="sb-title sb-desc">
+              <title id="sb-title">The operating system as a switchboard</title>
+              <desc id="sb-desc">A central rounded square labelled Operating system connects to surrounding components: CPU, memory, storage, input devices, output devices, and applications.</desc>
+
+              <g class="hub">
+                <rect x="300" y="150" width="180" height="80" rx="14" />
+                <text x="390" y="183" text-anchor="middle" class="hub__title">Operating</text>
+                <text x="390" y="207" text-anchor="middle" class="hub__title">system</text>
+              </g>
+
+              <g class="node">
+                <rect x="60"  y="40"  width="170" height="64" rx="10" />
+                <text x="145" y="68"  text-anchor="middle" class="node__title">CPU</text>
+                <text x="145" y="90"  text-anchor="middle" class="node__sub">does the thinking</text>
+              </g>
+              <g class="node">
+                <rect x="550" y="40"  width="170" height="64" rx="10" />
+                <text x="635" y="68"  text-anchor="middle" class="node__title">Memory (RAM)</text>
+                <text x="635" y="90"  text-anchor="middle" class="node__sub">what's in hand</text>
+              </g>
+              <g class="node">
+                <rect x="60"  y="278" width="170" height="64" rx="10" />
+                <text x="145" y="306" text-anchor="middle" class="node__title">Storage</text>
+                <text x="145" y="328" text-anchor="middle" class="node__sub">what's on the shelf</text>
+              </g>
+              <g class="node">
+                <rect x="550" y="278" width="170" height="64" rx="10" />
+                <text x="635" y="306" text-anchor="middle" class="node__title">Input</text>
+                <text x="635" y="328" text-anchor="middle" class="node__sub">keyboard, mouse, mic</text>
+              </g>
+              <g class="node">
+                <rect x="305" y="20"  width="170" height="56" rx="10" />
+                <text x="390" y="44"  text-anchor="middle" class="node__title">Output</text>
+                <text x="390" y="62"  text-anchor="middle" class="node__sub">screen, speakers</text>
+              </g>
+              <g class="node">
+                <rect x="305" y="304" width="170" height="56" rx="10" />
+                <text x="390" y="328" text-anchor="middle" class="node__title">Applications</text>
+                <text x="390" y="346" text-anchor="middle" class="node__sub">what you launched</text>
+              </g>
+
+              <g class="spokes">
+                <line x1="230" y1="72"  x2="300" y2="160" />
+                <line x1="550" y1="72"  x2="480" y2="160" />
+                <line x1="230" y1="310" x2="300" y2="220" />
+                <line x1="550" y1="310" x2="480" y2="220" />
+                <line x1="390" y1="76"  x2="390" y2="150" />
+                <line x1="390" y1="230" x2="390" y2="304" />
+              </g>
+            </svg>
+            <figcaption>Every interesting thing the computer does is a conversation between two of these, refereed by the OS.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6. The kernel -->
+      <section class="slide" aria-label="The kernel">
+        <div class="slide__inner">
+          <p class="eyebrow">Inside the OS</p>
+          <h2>The kernel</h2>
+          <p class="lead">
+            At the centre of the operating system is a piece called the
+            <strong>kernel</strong>. It is the only piece of software on
+            the machine that is fully trusted by the hardware. Everything
+            else &mdash; your browser, your editor, even most of the
+            OS's own tools &mdash; has to ask the kernel politely when
+            it wants something real to happen.
+          </p>
+          <ul class="bullets">
+            <li>Talks directly to the CPU, memory, and devices.</li>
+            <li>Decides which program runs next, and for how long.</li>
+            <li>Hands out memory and takes it back.</li>
+            <li>Keeps one program from clobbering another's data.</li>
+          </ul>
+          <p class="aside">If the kernel crashes, the whole machine crashes. Hence the famously unhelpful &ldquo;blue screen&rdquo;.</p>
+        </div>
+      </section>
+
+      <!-- 7. Processes & multitasking -->
+      <section class="slide slide--diagram" aria-label="Processes and multitasking">
+        <div class="slide__inner">
+          <p class="eyebrow">Juggling</p>
+          <h2>Processes and multitasking</h2>
+          <p class="lead">
+            Your laptop seems to run dozens of programs at once. Most of
+            the time it isn't &mdash; it's running one program for a
+            few milliseconds, freezing it, running another, freezing it,
+            and so on, fast enough that you can't tell.
+          </p>
+
+          <figure class="figure">
+            <svg class="illus illus--timeslice" viewBox="0 0 720 220" role="img" aria-labelledby="ts-title ts-desc">
+              <title id="ts-title">Time-slicing across three processes</title>
+              <desc id="ts-desc">Three horizontal tracks labelled Browser, Editor, Music share the CPU. Coloured bars mark which process is running during each slice of time.</desc>
+
+              <g class="track">
+                <text x="10" y="42" class="track__label">Browser</text>
+                <rect x="100" y="22" width="600" height="28" rx="6" class="track__bg"/>
+                <rect x="100" y="22" width="80"  height="28" rx="6" class="track__on"/>
+                <rect x="280" y="22" width="60"  height="28" rx="6" class="track__on"/>
+                <rect x="540" y="22" width="60"  height="28" rx="6" class="track__on"/>
+              </g>
+              <g class="track">
+                <text x="10" y="102" class="track__label">Editor</text>
+                <rect x="100" y="82" width="600" height="28" rx="6" class="track__bg"/>
+                <rect x="180" y="82" width="100" height="28" rx="6" class="track__on"/>
+                <rect x="440" y="82" width="100" height="28" rx="6" class="track__on"/>
+              </g>
+              <g class="track">
+                <text x="10" y="162" class="track__label">Music</text>
+                <rect x="100" y="142" width="600" height="28" rx="6" class="track__bg"/>
+                <rect x="340" y="142" width="100" height="28" rx="6" class="track__on"/>
+                <rect x="600" y="142" width="100" height="28" rx="6" class="track__on"/>
+              </g>
+
+              <line x1="100" y1="190" x2="700" y2="190" class="axis"/>
+              <text x="400" y="210" text-anchor="middle" class="axis__label">time &rarr;</text>
+            </svg>
+            <figcaption>The OS hands the CPU around. To you, it looks simultaneous.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 8. Window management -->
+      <section class="slide slide--diagram" aria-label="Window management">
+        <div class="slide__inner">
+          <p class="eyebrow">On screen</p>
+          <h2>Window management</h2>
+          <p class="lead">
+            Each running program asks the OS for a rectangle on the
+            screen. The OS keeps the pile of rectangles in order &mdash;
+            which one is on top, which one has the keyboard, what
+            happens when you drag a corner.
+          </p>
+
+          <figure class="figure">
+            <svg class="illus illus--windows" viewBox="0 0 720 320" role="img" aria-labelledby="win-title win-desc">
+              <title id="win-title">A desktop with three overlapping windows</title>
+              <desc id="win-desc">Three rectangular windows of decreasing size are stacked, with the front one carrying a title bar and focus highlight.</desc>
+
+              <rect x="0" y="0" width="720" height="320" class="desktop-bg"/>
+
+              <g class="win win--back">
+                <rect x="60"  y="40"  width="380" height="220" rx="10"/>
+                <rect x="60"  y="40"  width="380" height="28"  rx="10" class="win__bar"/>
+                <circle cx="80"  cy="54" r="5"/>
+                <circle cx="98"  cy="54" r="5"/>
+                <circle cx="116" cy="54" r="5"/>
+              </g>
+
+              <g class="win win--mid">
+                <rect x="170" y="90"  width="380" height="220" rx="10"/>
+                <rect x="170" y="90"  width="380" height="28"  rx="10" class="win__bar"/>
+                <circle cx="190" cy="104" r="5"/>
+                <circle cx="208" cy="104" r="5"/>
+                <circle cx="226" cy="104" r="5"/>
+              </g>
+
+              <g class="win win--front">
+                <rect x="280" y="140" width="380" height="160" rx="10"/>
+                <rect x="280" y="140" width="380" height="28"  rx="10" class="win__bar win__bar--focused"/>
+                <circle cx="300" cy="154" r="5"/>
+                <circle cx="318" cy="154" r="5"/>
+                <circle cx="336" cy="154" r="5"/>
+                <text x="470" y="159" text-anchor="middle" class="win__title">Focused window</text>
+              </g>
+            </svg>
+            <figcaption>Stacking, tiling, and focus &mdash; all the OS, none of the apps.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 9. Memory management -->
+      <section class="slide slide--diagram" aria-label="Memory management">
+        <div class="slide__inner">
+          <p class="eyebrow">In the background</p>
+          <h2>Memory management</h2>
+          <p class="lead">
+            Each program thinks it has the whole memory to itself. It
+            doesn't &mdash; the OS hands each one a private, pretend
+            address space and quietly maps the pieces it really needs
+            onto real chips. When you run low, it shuffles the
+            least-used pieces out to storage and back.
+          </p>
+
+          <figure class="figure">
+            <svg class="illus illus--memory" viewBox="0 0 720 240" role="img" aria-labelledby="mem-title mem-desc">
+              <title id="mem-title">Virtual to physical memory mapping</title>
+              <desc id="mem-desc">Two coloured blocks labelled Browser's view and Editor's view each map their slots to scattered slots in a single shared Real RAM strip.</desc>
+
+              <g class="vmem vmem--a">
+                <text x="80" y="28" class="vmem__label">Browser's view</text>
+                <rect x="40" y="40" width="240" height="40" rx="6"/>
+                <line x1="100" y1="40" x2="100" y2="80"/>
+                <line x1="160" y1="40" x2="160" y2="80"/>
+                <line x1="220" y1="40" x2="220" y2="80"/>
+              </g>
+
+              <g class="vmem vmem--b">
+                <text x="540" y="28" class="vmem__label">Editor's view</text>
+                <rect x="440" y="40" width="240" height="40" rx="6"/>
+                <line x1="500" y1="40" x2="500" y2="80"/>
+                <line x1="560" y1="40" x2="560" y2="80"/>
+                <line x1="620" y1="40" x2="620" y2="80"/>
+              </g>
+
+              <g class="ram">
+                <text x="360" y="160" text-anchor="middle" class="ram__label">Real RAM</text>
+                <rect x="40" y="170" width="640" height="40" rx="6"/>
+                <line x1="120" y1="170" x2="120" y2="210"/>
+                <line x1="200" y1="170" x2="200" y2="210"/>
+                <line x1="280" y1="170" x2="280" y2="210"/>
+                <line x1="360" y1="170" x2="360" y2="210"/>
+                <line x1="440" y1="170" x2="440" y2="210"/>
+                <line x1="520" y1="170" x2="520" y2="210"/>
+                <line x1="600" y1="170" x2="600" y2="210"/>
+              </g>
+
+              <g class="mem-map mem-map--a">
+                <path d="M70 80 C 70 130, 80 140, 80 170"/>
+                <path d="M130 80 C 130 130, 240 140, 240 170"/>
+                <path d="M190 80 C 190 130, 400 140, 400 170"/>
+                <path d="M250 80 C 250 130, 160 140, 160 170"/>
+              </g>
+              <g class="mem-map mem-map--b">
+                <path d="M470 80 C 470 130, 320 140, 320 170"/>
+                <path d="M530 80 C 530 130, 480 140, 480 170"/>
+                <path d="M590 80 C 590 130, 560 140, 560 170"/>
+                <path d="M650 80 C 650 130, 640 140, 640 170"/>
+              </g>
+            </svg>
+            <figcaption>Each program is told a friendly lie about memory. The OS keeps the books.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 10. Storage & files -->
+      <section class="slide" aria-label="Storage and files">
+        <div class="slide__inner">
+          <p class="eyebrow">On the shelf</p>
+          <h2>Storage and files</h2>
+          <p class="lead">
+            Storage &mdash; a hard disk, an SSD, a flash chip &mdash;
+            is just a long strip of numbered slots. By itself it knows
+            nothing about &ldquo;documents&rdquo; or &ldquo;photos&rdquo;.
+            The OS lays a <strong>file system</strong> on top: a
+            directory, a name, a size, a timestamp, a permission.
+            Suddenly the strip becomes a library.
+          </p>
+          <p class="aside">
+            Different operating systems use different file systems
+            &mdash; NTFS, APFS, ext4, exFAT &mdash; but you only really
+            notice when one refuses to read another's USB stick.
+          </p>
+        </div>
+      </section>
+
+      <!-- 11. Brief history -->
+      <section class="slide" aria-label="A brief history">
+        <div class="slide__inner">
+          <p class="eyebrow">A brief history</p>
+          <h2>From batches to phones</h2>
+          <ol class="timeline">
+            <li>
+              <span class="timeline__era">1950s &ndash; 60s</span>
+              <span class="timeline__what">Batch systems. You handed in a deck of punch cards and came back tomorrow.</span>
+            </li>
+            <li>
+              <span class="timeline__era">1969</span>
+              <span class="timeline__what">Unix is born at Bell Labs. Many things in computing today still feel like Unix because they are.</span>
+            </li>
+            <li>
+              <span class="timeline__era">1981</span>
+              <span class="timeline__what">MS-DOS ships on the IBM PC. One program at a time, a flashing C:\ prompt.</span>
+            </li>
+            <li>
+              <span class="timeline__era">1984</span>
+              <span class="timeline__what">The Macintosh brings the graphical desktop to ordinary people.</span>
+            </li>
+            <li>
+              <span class="timeline__era">1991</span>
+              <span class="timeline__what">A Finnish student posts the first version of Linux to a newsgroup.</span>
+            </li>
+            <li>
+              <span class="timeline__era">1995</span>
+              <span class="timeline__what">Windows 95. The taskbar, the Start button, the modern desktop as most people know it.</span>
+            </li>
+            <li>
+              <span class="timeline__era">2001</span>
+              <span class="timeline__what">Mac OS X arrives, quietly Unix underneath.</span>
+            </li>
+            <li>
+              <span class="timeline__era">2007 &ndash; 08</span>
+              <span class="timeline__what">iPhone OS, then Android. The OS in your pocket.</span>
+            </li>
+            <li>
+              <span class="timeline__era">Today</span>
+              <span class="timeline__what">There are more operating systems running in the average house than there were on the entire planet in 1970.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 12. Today's main OSes -->
+      <section class="slide" aria-label="Today's main computer operating systems">
+        <div class="slide__inner">
+          <p class="eyebrow">In use today</p>
+          <h2>The main computer OSes</h2>
+          <div class="grid grid--oses">
+            <article class="card">
+              <h3>Windows</h3>
+              <p>The default on most office and home PCs. Big install base, deep backwards compatibility.</p>
+            </article>
+            <article class="card">
+              <h3>macOS</h3>
+              <p>Apple's desktop OS. Polished, Unix underneath, locked to Apple hardware.</p>
+            </article>
+            <article class="card">
+              <h3>Linux</h3>
+              <p>Open source, dozens of distributions. Runs most of the servers on the internet.</p>
+            </article>
+            <article class="card">
+              <h3>ChromeOS</h3>
+              <p>A Linux variant that puts a browser front and centre. Cheap laptops, schools.</p>
+            </article>
+            <article class="card">
+              <h3>BSDs</h3>
+              <p>FreeBSD, OpenBSD, and cousins. Quietly powering routers, game consoles, and parts of macOS.</p>
+            </article>
+            <article class="card">
+              <h3>&hellip;and a long tail</h3>
+              <p>Haiku, Plan 9, AmigaOS revivals, hobbyist kernels. Computing is older and weirder than the marketing suggests.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. OSes everywhere -->
+      <section class="slide slide--diagram" aria-label="Operating systems in consumer devices">
+        <div class="slide__inner">
+          <p class="eyebrow">Look around</p>
+          <h2>Operating systems are everywhere</h2>
+          <p class="lead">
+            You don't just have one operating system. You probably own
+            half a dozen without thinking about it.
+          </p>
+
+          <div class="devices">
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="5"/><rect x="22" y="12" width="20" height="34" rx="1"/><circle cx="32" cy="52" r="2.5"/></svg>
+              <h3>Phones</h3>
+              <p>iOS, Android</p>
+            </div>
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="4"/><rect x="12" y="14" width="40" height="36" rx="1"/></svg>
+              <h3>Tablets</h3>
+              <p>iPadOS, Android</p>
+            </div>
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="34" rx="3"/><rect x="10" y="12" width="44" height="26" rx="1"/><path d="M22 48 h20 l3 8 H19 z"/></svg>
+              <h3>TVs</h3>
+              <p>tvOS, Tizen, webOS, Android TV, Fire TV</p>
+            </div>
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="6"/><circle cx="32" cy="20" r="3"/><rect x="24" y="30" width="16" height="22" rx="2"/></svg>
+              <h3>Smart speakers</h3>
+              <p>Alexa, Google, HomePod</p>
+            </div>
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><path d="M32 22 v10 l7 5" fill="none" stroke-width="2.5"/></svg>
+              <h3>Watches</h3>
+              <p>watchOS, Wear OS</p>
+            </div>
+            <div class="device">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="28" width="52" height="22" rx="4"/><circle cx="18" cy="52" r="4"/><circle cx="46" cy="52" r="4"/><path d="M14 28 l6 -14 h24 l6 14"/></svg>
+              <h3>Cars</h3>
+              <p>Android Automotive, QNX, embedded Linux</p>
+            </div>
+          </div>
+
+          <p class="aside">Even your router, your thermostat, and most modern dishwashers run an operating system. It's an unglamorous job &mdash; but every glowing screen has one.</p>
+        </div>
+      </section>
+
+      <!-- 14. Closing -->
+      <section class="slide slide--closing" aria-label="Closing">
+        <div class="slide__inner">
+          <p class="eyebrow">In closing</p>
+          <h2>So, when you press the power button&hellip;</h2>
+          <p class="lead">
+            &hellip;a small program reads a slightly larger one from
+            the disk, and that one reads the operating system. The OS
+            spins up, takes stock of the hardware, opens the gates to
+            your applications, and then politely steps into the
+            background.
+          </p>
+          <p class="lead">
+            You will spend the rest of your day staring at the
+            applications. The operating system will spend the rest of
+            its day making sure you never have to think about it.
+          </p>
+          <p class="byline">That, more than anything, is its job.</p>
+          <p class="aside"><a href="/about/">About this lecture</a> &middot; <a href="#1">Back to the start</a></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="controls" role="region" aria-label="Slide controls">
+      <button class="iconbtn" id="prev" type="button" aria-label="Previous slide" title="Previous (&larr;)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="counter" aria-live="polite">
+        <span id="slide-current">1</span> / <span id="slide-total">14</span>
+      </div>
+      <button class="iconbtn" id="next" type="button" aria-label="Next slide" title="Next (&rarr;)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </footer>
+
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
   </body>
 </html>

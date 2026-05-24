@@ -1,15 +1,82 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>About</title>
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <title>About &mdash; Operating Systems</title>
+    <meta name="description" content="About this short illustrated lecture on operating systems." />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
   </head>
-  <body>
-    <h1>About</h1>
-    <p><a href="/">Back home</a></p>
+  <body class="page">
+    <header class="topbar" role="banner">
+      <div class="topbar__title">
+        <span class="topbar__course">CS&nbsp;101</span>
+        <span class="topbar__sep">&middot;</span>
+        <span class="topbar__lecture">Operating Systems</span>
+      </div>
+      <nav class="topbar__nav" aria-label="Site">
+        <a href="/">Lecture</a>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <p class="eyebrow">About</p>
+      <h1>About this lecture</h1>
+
+      <p>
+        This site is a short, illustrated lecture on what an operating
+        system is and what it does. It is meant to be read in one
+        sitting &mdash; about fifteen minutes, less if you skim &mdash;
+        and it assumes nothing in particular about the reader except
+        curiosity.
+      </p>
+
+      <h2>Why a lecture, not a webpage?</h2>
+      <p>
+        Most of what's online about operating systems is either a
+        textbook chapter or a comparison article. This site tries to
+        sit somewhere else: closer to the feeling of a sympathetic
+        teacher walking through the topic at the front of a room,
+        moving one idea at a time, drawing on the board when it helps,
+        not stopping to footnote.
+      </p>
+      <p>
+        There are no citations and no homework. The aim is
+        understanding, not completeness. If you want the full picture,
+        every university library has a copy of Tanenbaum or Silberschatz
+        waiting for you.
+      </p>
+
+      <h2>How it's built</h2>
+      <p>
+        It's a small static site: plain HTML, CSS, and a single short
+        JavaScript file. No framework, no build step, no analytics, no
+        cookies. It is hosted on Cloudflare Pages because Cloudflare
+        Pages is good at serving exactly this kind of thing.
+      </p>
+      <p>
+        The illustrations are inline SVG so they scale crisply on any
+        screen and follow the page's light or dark theme. You can read
+        the source by opening the developer tools, or by browsing the
+        repository.
+      </p>
+
+      <h2>Getting around</h2>
+      <p>
+        Use the arrow keys, the buttons at the bottom, or swipe on a
+        touch screen. <kbd>Home</kbd> and <kbd>End</kbd> jump to the
+        first and last slides. <kbd>T</kbd> toggles the colour scheme.
+      </p>
+
+      <h2>Feedback</h2>
+      <p>
+        This is a hand-built lecture; corrections and suggestions are
+        welcome through the project's issue tracker.
+      </p>
+
+      <p class="back"><a href="/">&larr; Back to the lecture</a></p>
+    </main>
   </body>
 </html>
